@@ -1,6 +1,6 @@
 # Карта взаимосвязей
 
-Стрелка направлена от базового протокола к тому, который использует его возможности. Например, TCP работает поверх IP, поэтому на схеме IP связан с TCP.
+Стрелка `A --> B` читается так: **A использует B** (B находится ниже или обеспечивает A).
 
 ```mermaid
 graph TD
@@ -49,65 +49,65 @@ graph TD
         wireguard["WireGuard"]
         ipsec["IPsec"]
     end
-    wifi --> ethernet
-    pppoe --> ethernet
-    pppoe --> radius
-    ip --> ethernet
-    ipv6 --> ethernet
-    ipv6 --> icmp
-    icmp --> ip
-    igmp --> ip
-    bgp --> tcp
-    bgp --> ip
-    tcp --> ip
-    udp --> ip
-    quic --> udp
-    quic --> tls
-    http --> tcp
-    http --> dns
-    websocket --> http
-    websocket --> tcp
-    webrtc --> udp
-    sip --> udp
-    sip --> tcp
-    rtsp --> tcp
-    rtmp --> tcp
-    dns --> udp
-    dns --> tcp
-    dhcp --> udp
-    dhcp --> ethernet
-    ntp --> udp
-    portal --> dhcp
-    portal --> http
-    portal --> dns
-    portal --> radius
-    smtp --> tcp
-    smtp --> dns
-    pop3 --> tcp
-    imap --> tcp
-    ftp --> tcp
-    smb --> tcp
-    proxy --> http
-    proxy --> tcp
-    socks --> tcp
-    socks --> udp
-    reverse --> http
-    reverse --> tls
-    modbus --> tcp
-    tls --> tcp
-    https --> http
-    https --> tls
-    doh --> dns
-    doh --> https
-    dnssec --> dns
-    wpa3 --> wifi
-    wpa3 --> radius
-    radius --> udp
-    ssh --> tcp
-    wireguard --> udp
-    wireguard --> ip
-    ipsec --> ip
-    ipsec --> udp
+    ethernet --> wifi
+    ethernet --> pppoe
+    radius --> pppoe
+    ethernet --> ip
+    ethernet --> ipv6
+    icmp --> ipv6
+    ip --> icmp
+    ip --> igmp
+    tcp --> bgp
+    ip --> bgp
+    ip --> tcp
+    ip --> udp
+    udp --> quic
+    tls --> quic
+    tcp --> http
+    dns --> http
+    http --> websocket
+    tcp --> websocket
+    udp --> webrtc
+    udp --> sip
+    tcp --> sip
+    tcp --> rtsp
+    tcp --> rtmp
+    udp --> dns
+    tcp --> dns
+    udp --> dhcp
+    ethernet --> dhcp
+    udp --> ntp
+    dhcp --> portal
+    http --> portal
+    dns --> portal
+    radius --> portal
+    tcp --> smtp
+    dns --> smtp
+    tcp --> pop3
+    tcp --> imap
+    tcp --> ftp
+    tcp --> smb
+    http --> proxy
+    tcp --> proxy
+    tcp --> socks
+    udp --> socks
+    http --> reverse
+    tls --> reverse
+    tcp --> modbus
+    tcp --> tls
+    http --> https
+    tls --> https
+    dns --> doh
+    https --> doh
+    dns --> dnssec
+    wifi --> wpa3
+    radius --> wpa3
+    udp --> radius
+    tcp --> ssh
+    udp --> wireguard
+    ip --> wireguard
+    ip --> ipsec
+    udp --> ipsec
 ```
 
 ## Таблица зависимостей
